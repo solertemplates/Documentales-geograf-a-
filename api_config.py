@@ -1,1 +1,2 @@
-
+GEOAPI_KEY = ""
+LOC_IQ_KEY = ""
