@@ -5,15 +5,14 @@ GEO_API_KEY = os.getenv("GEOAPI_KEY")
 LOC_IQ_KEY = os.getenv("LOC_IQ_KEY")
 
 def obtener_datos_geograficos(lugar):
-    # Aquí irá la conexión a la API
-    print(f"Obteniendo datos de {lugar}...")
-    return {"lugar": lugar, "info": "Datos de prueba"}
+    # Conexión a las APIs
+    print(f"Consultando datos para: {lugar}")
+    return {"lugar": lugar}
 
 def generar_guion(datos):
-    print("Generando guion impactante...")
-    return "Guion del documental..."
+    # Aquí irá la lógica de generación
+    return "Guion final generado."
 
 if __name__ == "__main__":
     datos = obtener_datos_geograficos("Zimbabue")
-    guion = generar_guion(datos)
-    print(guion)
+    print(generar_guion(datos))
