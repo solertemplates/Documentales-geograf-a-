@@ -1,27 +1,16 @@
-name: Generador Documentales
+import os
+import requests
 
-on:
-  schedule:
-    - cron: '0 0 * * *'
-  workflow_dispatch:
+GEO_API_KEY = os.getenv("GEOAPI_KEY")
+LOC_IQ_KEY = os.getenv("LOC_IQ_KEY")
 
-jobs:
-  run-script:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout del repositorio
-        uses: actions/checkout@v3
+def obtener_datos_geograficos(lugar):
+    print(f"Sondando el misterio de {lugar}...")
+    return {"lugar": lugar, "aura": "místico"}
 
-      - name: Configurar Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.9'
+def generar_guion_dramatico(datos):
+    return f"Una sombra se cierne sobre {datos['lugar']}. Prepárate para descubrir lo inimaginable."
 
-      - name: Instalar dependencias
-        run: pip install requests
-
-      - name: Ejecutar script
-        env:
-          GEOAPI_KEY: ${{ secrets.GEOAPI_KEY }}
-          LOC_IQ_KEY: ${{ secrets.LOC_IQ_KEY }}
-        run: python generador_guiones.py
+if __name__ == "__main__":
+    datos = obtener_datos_geograficos("Zimbabue")
+    print(generar_guion_dramatico(datos))
