@@ -1,0 +1,27 @@
+name: Generador Documentales
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v3
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Instalar dependencias
+        run: pip install requests
+
+      - name: Ejecutar script
+        env:
+          GEOAPI_KEY: ${{ secrets.GEOAPI_KEY }}
+          LOC_IQ_KEY: ${{ secrets.LOC_IQ_KEY }}
+        run: python generador_guiones.py
